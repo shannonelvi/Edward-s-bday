@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Mind Map!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: #ffba0b;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Headline at top */
+        .headline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            border-radius:10px;
+            background-color: rgb(110, 32, 6);
+            padding: 20px;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .headline h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .headline p {
+            font-size: 1.2em;
+            color: white;
+            margin-top: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .canvas {
+            position: relative;
+            width: 100%;
+            min-height: 2000px;
+            margin: 0 auto;
+            padding-top: 120px;
+        }
+
+        /* Connecting lines/branches */
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .branch {
+            stroke: #ff6b6b;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 10, 5;
+            stroke-linecap: round;
+        }
+
+        /* Center main photo */
+        .center-photo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            width: 500px;
+            height: 500px;
+            background: white;
+            border: 8px solid #ff6b6b;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .center-photo::before {
+            content: 'Click ME';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5em;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .center-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .center-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, calc(-50% - 170px)) rotate(-5deg);
+            background: #ffd93d;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b6b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 11;
+        }
+
+        /* Branch photos */
+        .branch-photo {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: white;
+            border: 5px solid #6bcf7f;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 5;
+            margin: 15px;
+        }
+
+        .branch-photo:hover {
+            z-index: 20;
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+        .photo-1{
+            width: 400px;
+            height: 340px;
+            border-width: 7px;
+            /* z-index: 6; */
+        }
+        /* Large photos */
+        .photo-14, .photo-19 {
+            width: 240px;
+            height: 240px;
+            border-width: 7px;
+            z-index: 6;
+        }
+        .photo-2{
+            width: 400px;
+            height: 240px;
+            border-width: 7px;
+            /* z-index: 6; */
+        }
+        .photo-3{
+            width:270px;
+            height: 300px;
+            border-width: 4px;
+        }
+        .photo-4{
+            width:250px;
+            height: 250px;
+            border-width: 4px;
+        }
+        .photo-5{
+            width: 400px;
+            height: 300px;
+            border-width: 3px;
+        }
+        /* Medium-large photos */
+        .photo-10{
+            width: 210px;
+            height: 210px;
+            border-width: 6px;
+        }
+
+        /* Small photos */
+        .photo-12, .photo-17{
+            width: 150px;
+            height: 150px;
+            border-width: 4px;
+        }
+        .photo-9{
+            width: 250px;
+            height: 300px;
+            border-width: 4px;
+        }
+
+        /* Extra small photos for variety */
+        .photo-7{
+            width: 250px;
+            height: 200px;
+            border-width: 3px;
+        }
+        .photo-8{
+            width: 260px;
+            height: 200px;
+            border-width: 3px;
+        }
+        .photo-11{
+            width: 200px;
+            height: 300px;
+            border-width: 3px;
+        }
+        .photo-12{
+            width: 350px;
+            height: 350px;
+            border-width: 3px;
+        }
+        .photo-13{
+            width: 300px;
+            height: 300px;
+            border-width: 3px;
+        }
+        .photo-14 {
+            width: 250px;
+            height: 320px;
+            border-width: 3px;
+        }
+        .photo-16 {
+            width: 250px;
+            height: 320px;
+            border-width: 3px;
+        }
+        .photo-17 {
+            width: 150px;
+            height: 200px;
+            border-width: 3px;
+        }
+    
+        .photo-18 {
+            width: 280px;
+            height: 350px;
+            border-width: 3px;
+        }
+    
+        .photo-19{
+            width: 300px;
+            height: 250px;
+            border-width: 4px;
+        }
+        .photo-20{
+            width: 250px;
+            height: 330px;
+            border-width: 4px;
+        }
+
+        /* Staggered z-index for natural overlap */
+        .photo-2 { z-index: 7; }
+        .photo-4 { z-index: 8; }
+        .photo-6 { z-index: 7; }
+        .photo-11 { z-index: 8; }
+        .photo-15 { z-index: 7; }
+
+        .branch-photo::before {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2em;
+            color: #ddd;
+        }
+
+        .photo-1::before { content: 'Edward dan sugesti sunblock'; }
+        .photo-2::before { content: 'Edward diare'; }
+        .photo-3::before { content: 'Saham lagi naik ges'; }
+        .photo-4::before { content: 'BCA paling TOP'; }
+        .photo-5::before { content: 'Pertama kali melihat pantai!'; }
+        .photo-6::before { content: 'Hidupku...'; }
+        .photo-7::before { content: 'H-1 UNAS'; }
+        .photo-8::before { content: 'Edward parkir bego'; }
+        .photo-9::before { content: 'Muka tertekan'; }
+        .photo-10::before { content: 'Cie chatting sapa'; }
+        .photo-11::before { content: 'They call me bos'; }
+        .photo-12::before { content: 'Edward dan ayam'; }
+        .photo-13::before { content: 'Akhirnya aku tidak gagal'; }
+        .photo-14::before { content: 'Edward diurut'; }
+        .photo-15::before { content: 'TUSUK GUA'; }
+        .photo-16::before { content: 'Making a living...'; }
+        .photo-17::before { content: 'Laper nich'; }
+        .photo-18::before { content: 'Melayani dengan penuh senyuman'; }
+        .photo-19::before { content: 'Long long nyaman gak'; }
+        .photo-20::before { content: 'Swiftie!'; }
+
+        .photo-1::before { color: black;}
+        .photo-2::before { color: rgb(214, 69, 69); }
+        .photo-3::before { color: white; }
+        .photo-4::before { color: black; }
+        .photo-5::before { color: black; }
+        .photo-6::before { color: black; }
+        .photo-7::before { color: white }
+        .photo-8::before { color: black; }
+        .photo-9::before { color: white; }
+        .photo-10::before { color: white; }
+        .photo-11::before { color: white; }
+        .photo-12::before { color: white; }
+        .photo-13::before { color: black; }
+        .photo-14::before { color: white; }
+        .photo-15::before { color: black; }
+        .photo-16::before { color: white; }
+        .photo-17::before { color: black; }
+        .photo-18::before { color: white; }
+        .photo-19::before { color: white; }
+        .photo-20::before { color:black; }
+
+        .branch-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .center-photo::before { pointer-events: none; }
+
+
+        /* Positioning branch photos */
+        .photo-1 {
+            top: 5%;
+            left: 5%;
+            transform: rotate(8deg);
+        }
+
+        .photo-2 {
+            top: 8%;
+            right: 5%;
+            transform: rotate(-12deg);
+        }
+
+        .photo-3 {
+            top: 35%;
+            left: 1%;
+            transform: rotate(-5deg);
+        }
+
+        .photo-4 {
+            top: 35%;
+            right: 1%;
+            transform: rotate(7deg);
+        }
+
+        .photo-5 {
+            bottom: 2%;
+            left: 15%;
+            transform: rotate(-8deg);
+        }
+
+        .photo-6 {
+            bottom: 5%;
+            right: 22%;
+            transform: rotate(10deg);
+        }
+
+        .photo-7 {
+            top: 23%;
+            left: 5%;
+            transform: rotate(-12deg);
+        }
+
+        .photo-8 {
+            top: 23%;
+            right: 10%;
+            transform: rotate(15deg);
+        }
+
+        .photo-9 {
+            top: 25%;
+            left: 25%;
+            transform: rotate(6deg);
+        }
+
+        .photo-10 {
+            top: 28%;
+            right: 28%;
+            transform: rotate(-9deg);
+        }
+
+        .photo-11 {
+            top: 53%;
+            left: 2%;
+            transform: rotate(11deg);
+        }
+
+        .photo-12 {
+            top: 50%;
+            right: 2%;
+            transform: rotate(-2deg);
+        }
+
+        .photo-13 {
+            top: 68%;
+            left: 3%;
+            transform: rotate(-5deg);
+        }
+
+        .photo-14 {
+            top: 65%;
+            right: 27%;
+            transform: rotate(8deg);
+        }
+
+        .photo-15 {
+            bottom: 5%;
+            left: 3%;
+            transform: rotate(13deg);
+        }
+
+        .photo-16 {
+            bottom: 4%;
+            right: 3%;
+            transform: rotate(-11deg);
+        }
+
+        .photo-17 {
+            top: 15%;
+            left: 33%;
+            transform: rotate(-6deg);
+        }
+
+        .photo-18 {
+            top: 8%;
+            right: 35%;
+            transform: rotate(9deg);
+        }
+
+        .photo-19 {
+            bottom: 18%;
+            left: 30%;
+            transform: rotate(-7deg);
+        }
+
+        .photo-20 {
+            bottom: 1%;
+            right: 35%;
+            transform: rotate(5deg);
+        }
+
+        /* Message bubbles */
+        .message-bubble {
+            position: absolute;
+            background: #ffd93d;
+            border: 4px solid #ff6b6b;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 25;
+            min-height: 100px;
+        }
+
+        .message-bubble::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .message-1 {
+            top: 20%;
+            left: 40%;
+            width: 200px;
+            transform: rotate(-4deg);
+        }
+
+        .message-1::after {
+            bottom: -15px;
+            left: 50%;
+            border-width: 15px 10px 0 10px;
+            border-color: #ff6b6b transparent transparent transparent;
+        }
+
+        .message-2 {
+            top: 38%;
+            right: 18%;
+            width: 220px;
+            transform: rotate(6deg);
+        }
+
+        .message-2::after {
+            top: -15px;
+            right: 30px;
+            border-width: 0 10px 15px 10px;
+            border-color: transparent transparent #ff6b6b transparent;
+        }
+
+        .message-3 {
+            bottom: 30%;
+            left: 20%;
+            width: 200px;
+            transform: rotate(3deg);
+        }
+
+        .message-3::after {
+            top: -15px;
+            left: 40px;
+            border-width: 0 10px 15px 10px;
+            border-color: transparent transparent #ff6b6b transparent;
+        }
+
+        .message-4 {
+            bottom: 23%;
+            right: 3%;
+            width: 210px;
+            transform: rotate(-5deg);
+        }
+
+        .message-4::after {
+            bottom: -15px;
+            right: 40px;
+            border-width: 15px 10px 0 10px;
+            border-color: #ff6b6b transparent transparent transparent;
+        }
+
+        .message-5 {
+            top: 45%;
+            left: 15%;
+            width: 215px;
+            transform: rotate(4deg);
+        }
+
+        .message-5::after {
+            top: -15px;
+            left: 50px;
+            border-width: 0 10px 15px 10px;
+            border-color: transparent transparent #ff6b6b transparent;
+        }
+
+        .message-6 {
+            top: 55%;
+            right: 20%;
+            width: 205px;
+            transform: rotate(-6deg);
+        }
+
+        .message-6::after {
+            bottom: -15px;
+            right: 50px;
+            border-width: 15px 10px 0 10px;
+            border-color: #ff6b6b transparent transparent transparent;
+        }
+
+        .message-bubble h3 {
+            font-size: 1.1em;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+        }
+
+        .message-bubble p {
+            font-size: 0.95em;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Cartoon stickers */
+        .cartoon {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            z-index: 15;
+        }
+
+        .cartoon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        .cartoon-1 {
+            top: 5%;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+
+        .cartoon-2 {
+            top: 3%;
+            right: 5%;
+            transform: rotate(20deg);
+        }
+
+        .cartoon-3 {
+            bottom: 8%;
+            left: 8%;
+            transform: rotate(12deg);
+        }
+
+        .cartoon-4 {
+            bottom: 5%;
+            right: 6%;
+            transform: rotate(-18deg);
+        }
+
+        .cartoon-5 {
+            top: 50%;
+            left: 2%;
+            transform: translateY(-50%) rotate(-10deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        .cartoon-6 {
+            top: 50%;
+            right: 2%;
+            transform: translateY(-50%) rotate(15deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Decorative elements */
+        .confetti {
+            position: absolute;
+            font-size: 2em;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Fixed gif on the right */
+        .side-gif {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            max-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .side-gif img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Fixed Pinterest iframe */
+        .pinterest-embed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .headline h1 {
+                font-size: 1.8em;
+            }
+
+            .headline p {
+                font-size: 1em;
+            }
+
+            .canvas {
+                min-height: 2400px;
+                padding-top: 100px;
+            }
+
+            .side-gif {
+                max-width: 150px;
+                right: 10px;
+            }
+
+            .center-photo {
+                width: 200px;
+                height: 200px;
+            }
+
+            .branch-photo {
+                width: 140px;
+                height: 140px;
+            }
+
+            /* Large photos on mobile */
+            .photo-1, .photo-8, .photo-14, .photo-19 {
+                width: 180px;
+                height: 180px;
+            }
+
+            /* Medium-large on mobile */
+            .photo-3, .photo-10, .photo-16 {
+                width: 160px;
+                height: 160px;
+            }
+
+            /* Small photos on mobile */
+            .photo-5, .photo-9, .photo-12, .photo-17, .photo-20 {
+                width: 120px;
+                height: 120px;
+            }
+
+            /* Extra small on mobile */
+            .photo-7, .photo-13, .photo-18 {
+                width: 100px;
+                height: 100px;
+            }
+
+            .message-bubble {
+                width: 160px !important;
+                padding: 15px;
+                font-size: 0.9em;
+            }
+
+            .cartoon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .center-label {
+                font-size: 1.5em;
+                padding: 10px 20px;
+            }
+        }
+        
+        body.preload * {
+    opacity: 0;
+    transform: translateY(20px);
+}
+    /* === BACKGROUND PARTY FX LAYERS === */
+.party-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;              /* behind everything */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Soft animated sparkle/gradient wash */
+.party-bg::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.18), transparent 45%),
+    radial-gradient(circle at 60% 80%, rgba(255,255,255,0.18), transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(255,255,255,0.12), transparent 50%),
+    linear-gradient(120deg, rgba(255,217,61,0.20), rgba(255,107,107,0.12), rgba(107,207,127,0.12));
+  filter: blur(8px);
+  animation: bgDrift 10s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+
+@keyframes bgDrift {
+  0%   { transform: translate(-2%, -2%) scale(1.02) rotate(0deg); }
+  100% { transform: translate(2%, 2%) scale(1.08) rotate(6deg); }
+}
+
+/* Confetti pieces */
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.95;
+  transform: translateY(-30px) rotate(0deg);
+  animation: confettiFall linear forwards;
+  will-change: transform;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(120vh) rotate(720deg);
+  }
+}
+
+/* Put your existing content above the background layer */
+.headline, .canvas, .side-gif, .pinterest-embed {
+  position: relative;
+  z-index: 2;
+}
+
+
+    body * {
+        transition:
+            opacity 0.8s ease,
+            transform 0.8s ease;
+    }
+
+    /* Slightly stagger images for a nicer effect */
+    body.preload img {
+        transition-delay: 0.2s;
+    }
+
+    /* Optional: slower fade for big elements */
+    .center-photo,
+    .branch-photo,
+    .message-bubble {
+        transition-duration: 1s;
+    }
+    /* === HIDE EVERYTHING UNTIL CENTER PHOTO CLICK === */
+    body.locked .headline,
+    body.locked svg,
+    body.locked .confetti,
+    body.locked .center-label,
+    body.locked .branch-photo,
+    body.locked .message-bubble,
+    body.locked .cartoon,
+    body.locked .side-gif,
+    body.locked .pinterest-embed {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Make center photo feel clickable */
+    body.locked .center-photo {
+        cursor: pointer;
+    }
+
+    </style>
+</head>
+<body>
+    <!-- Headline -->
+    <div class="party-bg" id="party-bg"></div>
+
+    <div class="headline">
+        <h1>🎉 HAPPY 23rd BIRTHDAY! 🎉</h1>
+        <p>Masa-masa bahagia Edward</p>
+    </div>
+
+    <div class="canvas">
+        <!-- SVG for connecting lines -->
+        <svg width="100%" height="100%">
+            <!-- Lines from center to photos -->
+            <path class="branch" d="M 50% 50% Q 30% 20%, 23% 18%" />
+            <path class="branch" d="M 50% 50% Q 70% 20%, 77% 16%" />
+            <path class="branch" d="M 50% 50% Q 20% 50%, 13% 52%" />
+            <path class="branch" d="M 50% 50% Q 80% 50%, 87% 48%" />
+            <path class="branch" d="M 50% 50% Q 30% 80%, 28% 82%" />
+            <path class="branch" d="M 50% 50% Q 70% 80%, 72% 84%" />
+            <path class="branch" d="M 50% 50% Q 25% 30%, 16% 28%" />
+            <path class="branch" d="M 50% 50% Q 75% 28%, 82% 25%" />
+            <path class="branch" d="M 50% 50% Q 35% 38%, 30% 37%" />
+            <path class="branch" d="M 50% 50% Q 65% 35%, 70% 34%" />
+            <path class="branch" d="M 50% 50% Q 25% 58%, 18% 57%" />
+            <path class="branch" d="M 50% 50% Q 75% 60%, 82% 60%" />
+            <path class="branch" d="M 50% 50% Q 32% 70%, 30% 70%" />
+            <path class="branch" d="M 50% 50% Q 68% 68%, 72% 67%" />
+            <path class="branch" d="M 50% 50% Q 28% 85%, 20% 88%" />
+            <path class="branch" d="M 50% 50% Q 72% 88%, 78% 90%" />
+            <path class="branch" d="M 50% 50% Q 38% 18%, 38% 17%" />
+            <path class="branch" d="M 50% 50% Q 62% 15%, 62% 14%" />
+            <path class="branch" d="M 50% 50% Q 38% 82%, 40% 84%" />
+            <path class="branch" d="M 50% 50% Q 62% 83%, 64% 85%" />
+            
+            <!-- Lines to messages -->
+            <path class="branch" d="M 50% 50% Q 45% 30%, 48% 25%" stroke="#ffd93d" />
+            <path class="branch" d="M 50% 50% Q 65% 45%, 68% 43%" stroke="#ffd93d" />
+            <path class="branch" d="M 50% 50% Q 35% 70%, 35% 68%" stroke="#ffd93d" />
+            <path class="branch" d="M 50% 50% Q 70% 70%, 73% 72%" stroke="#ffd93d" />
+        </svg>
+
+        <!-- Confetti decorations -->
+        <div class="confetti" style="top: 10%; left: 30%;">🎉</div>
+        <div class="confetti" style="top: 15%; right: 25%; animation-delay: 0.5s;">🎈</div>
+        <div class="confetti" style="bottom: 20%; left: 35%; animation-delay: 1s;">✨</div>
+        <div class="confetti" style="bottom: 15%; right: 30%; animation-delay: 1.5s;">🎊</div>
+
+        <!-- Center main photo -->
+        <div class="center-label">HAPPY BIRTHDAY! 🎂</div>
+        <div class="center-photo">
+            <img src="15.jpg" alt="Birthday Star">
+        </div>
+
+        <!-- Branch photos -->
+        <div class="branch-photo photo-1">
+            <img src="1.jpg" alt="Memory 1">
+        </div>
+
+        <div class="branch-photo photo-2">
+            <img src="2.jpg" alt="Memory 2">
+        </div>
+
+        <div class="branch-photo photo-3">
+            <img src="3.jpg" alt="Memory 3">
+        </div>
+
+        <div class="branch-photo photo-4">
+            <img src="4.jpg" alt="Memory 4">
+        </div>
+
+        <div class="branch-photo photo-5">
+            <img src="5.jpg" alt="Memory 5">
+        </div>
+
+        <div class="branch-photo photo-6">
+            <img src="6.jpg" alt="Memory 6">
+        </div>
+
+        <div class="branch-photo photo-7">
+            <img src="7.jpg" alt="Memory 7">
+        </div>
+
+        <div class="branch-photo photo-8">
+            <img src="8.jpg" alt="Memory 8">
+        </div>
+
+        <div class="branch-photo photo-9">
+            <img src="9.jpg" alt="Memory 9">
+        </div>
+
+        <div class="branch-photo photo-10">
+            <img src="10.jpg" alt="Memory 10">
+        </div>
+
+        <div class="branch-photo photo-11">
+            <img src="11.jpg" alt="Memory 11">
+        </div>
+
+        <div class="branch-photo photo-12">
+            <img src="12.jpg" alt="Memory 12">
+        </div>
+
+        <div class="branch-photo photo-13">
+            <img src="13.jpg" alt="Memory 13">
+        </div>
+
+        <div class="branch-photo photo-14">
+            <img src="14.jpeg" alt="Memory 14">
+        </div>
+
+        <div class="branch-photo photo-15">
+            <img src="15.jpg" alt="Memory 15">
+        </div>
+
+        <div class="branch-photo photo-16">
+            <img src="16.jpg" alt="Memory 16">
+        </div>
+
+        <div class="branch-photo photo-17">
+            <img src="17.jpg" alt="Memory 17">
+        </div>
+
+        <div class="branch-photo photo-18">
+            <img src="18.jpeg" alt="Memory 18">
+        </div>
+
+        <div class="branch-photo photo-19">
+            <img src="19.jpg" alt="Memory 19">
+        </div>
+
+        <div class="branch-photo photo-20">
+            <img src="20.jpg" alt="Memory 20">
+        </div>
+
+        <!-- Message bubbles -->
+        <div class="message-bubble message-1">
+            <h3>Salsa & Kenneth</h3>
+            <p>Happy birthday edward!!! Semoga wheelstir semakin sukses, semua yg di mauin tercapai dalam 2026, semoga tetap menjadi edward yg suka menolong teman", semoga segera menjadi billionare - Sal & Ken</p>
+        </div>
+
+        <div class="message-bubble message-2">
+            <h3>Pasha</h3>
+            <p>Semoga Allah selalu melimpahkan keberkahan disisa umur yang diberikanNya.</p>
+        </div>
+
+        <div class="message-bubble message-3">
+            <h3>Gaby</h3>
+            <p>Happy birthday ward!
+                wish u all the best. semoga bisnis nya semakin sukses & BCA semakin jaya! jangan lupa bagi" kalo ud sukses ya. makasi</p>
+        </div>
+
+        <div class="message-bubble message-4">
+            <h3>Tere</h3>
+            <p>happy birthdayy eduardo, makinn sukses makin jaya makin wheelsterrr, semoga sehat selalu panjang umur </p>
+        </div>
+
+        <div class="message-bubble message-5">
+            <h3>Hanson</h3>
+            <p>Happy birthday Edward, semoga sehat selalu, panjang umur, wheelster bisa lancar sampe ipo. Have fun in Japan and see you soon
+            </p>
+        </div>
+
+        <div class="message-bubble message-6">
+            <h3>Shannon</h3>
+            <p>Happy Birthday Ward!! Moga Tuhan selalu memberkati dan melancarkan segala sesuatu yang kamu ingin capai. I've always believed that you're going to acheive great things. May this be a reminder that kamu tu asalnya bego-bego gimana. Jangan lupa asal usul mu nak. </p>
+        </div>
+
+        <!-- Cartoon stickers - PASTE YOUR CARTOON PNG URLS HERE -->
+        <div class="cartoon cartoon-1">
+            <!-- <img src="cartoon-1.png" alt="Cartoon 1"> -->
+            <!-- Example: <img src="https://your-cartoon-url.png" alt="Funny cartoon"> -->
+        </div>
+
+        <div class="cartoon cartoon-2">
+            <!-- <img src="cartoon-2.png" alt="Cartoon 2"> -->
+        </div>
+
+        <div class="cartoon cartoon-3">
+            <!-- <img src="cartoon-3.png" alt="Cartoon 3"> -->
+        </div>
+
+        <div class="cartoon cartoon-4">
+            <!-- <img src="cartoon-4.png" alt="Cartoon 4"> -->
+        </div>
+
+        <div class="cartoon cartoon-5">
+            <!-- <img src="cartoon-5.png" alt="Cartoon 5"> -->
+        </div>
+
+        <div class="cartoon cartoon-6">
+            <!-- <img src="cartoon-6.png" alt="Cartoon 6"> -->
+        </div>
+    </div>
+
+    <!-- Fixed gif on the right -->
+    <div class="side-gif">
+        <img src="nailong.gif" alt="Birthday animation">
+    </div>
+    <audio id="birthday-music" loop preload="auto">
+        <source src="jamrudCut.mp3" type="audio/mpeg">
+      </audio>
+      
+      <script>
+        // === AUDIO (your existing logic) ===
+        var audio = document.getElementById('birthday-music');
+        audio.volume = 1.0;
+      
+        // start loading immediately
+        audio.load();
+      
+        var hasPlayed = false;
+      
+        function tryPlay() {
+          if (hasPlayed) return;
+      
+          audio.play().then(function () {
+            hasPlayed = true;
+          }).catch(function () {
+            // still blocked or not enough buffered yet
+          });
+        }
+      
+        // Try on any interaction
+        document.addEventListener('click', tryPlay, { once: true });
+        document.addEventListener('scroll', tryPlay, { once: true });
+        document.addEventListener('keypress', tryPlay, { once: true });
+      
+        // preload transition
+        document.body.classList.add('preload');
+        window.addEventListener('load', () => {
+          setTimeout(() => document.body.classList.remove('preload'), 150);
+        });
+      
+        // Start locked (hide everything except center photo)
+        document.body.classList.add('locked');
+      
+        // === BACKGROUND CONFETTI FX ===
+        const bg = document.getElementById('party-bg');
+        const confettiColors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4dabf7', '#b197fc', '#ffffff'];
+      
+        function spawnConfetti(count = 25, burst = false) {
+          if (!bg) return;
+      
+          for (let i = 0; i < count; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+      
+            // random size
+            const w = Math.random() * 8 + 6;   // 6–14px
+            const h = Math.random() * 10 + 10; // 10–20px
+            piece.style.width = w + 'px';
+            piece.style.height = h + 'px';
+      
+            // random horizontal position
+            piece.style.left = (Math.random() * 100) + 'vw';
+      
+            // random color
+            piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      
+            // random fall duration
+            const duration = Math.random() * 2.5 + 3; // 3–5.5s
+            piece.style.animationDuration = duration + 's';
+      
+            // burst mode starts mid-screen
+            if (burst) {
+              piece.style.top = (Math.random() * 30 + 20) + 'vh'; // 20–50vh
+              piece.style.animationDuration = (Math.random() * 1.8 + 2.0) + 's';
+            }
+      
+            bg.appendChild(piece);
+            piece.addEventListener('animationend', () => piece.remove());
+          }
+        }
+      
+        // continuous confetti rain (background)
+        setInterval(() => spawnConfetti(14, false), 600);
+      
+        // Unlock + play + celebratory burst when center photo is clicked
+        document.querySelector('.center-photo').addEventListener('click', function () {
+          document.body.classList.remove('locked');
+      
+          // play immediately on the same user gesture
+          tryPlay();
+      
+          // if not ready yet, retry as soon as it can play
+          audio.addEventListener('canplaythrough', tryPlay, { once: true });
+      
+          // confetti burst
+          spawnConfetti(60, true);
+        });
+      </script>
+      
+      
+</body>
+</html>
